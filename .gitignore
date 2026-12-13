@@ -1,0 +1,4 @@
+dibujo
+lex.yy.c
+parser.tab.*
+analyzer.l
