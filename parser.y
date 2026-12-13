@@ -28,7 +28,7 @@ void yyerror(const char *s);
 %token <intval> NUM_CTE
 %token <strval> ID
 
-$type <intval> num_exp bool_exp color_exp
+%type <intval> num_exp bool_exp color_exp
 
 %% 
 
