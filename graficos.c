@@ -41,26 +41,24 @@ int g_iniciar(int ancho, int alto, const char *titulo) {
     }
     ventana = SDL_CreateWindow(titulo, SDL_WINDOWPOS_CENTERED,
                                SDL_WINDOWPOS_CENTERED, ancho, alto, 0);
-    if (ventana == NULL) goto error;
+    if (ventana != NULL)
+        render = SDL_CreateRenderer(ventana, -1, 0);
+    if (render != NULL)
+        vista = SDL_CreateTexture(render, SDL_PIXELFORMAT_RGBA8888,
+            SDL_TEXTUREACCESS_TARGET, ancho, alto);
 
-    render = SDL_CreateRenderer(ventana, -1, 0);
-    if (render == NULL) goto error;
+    if (vista == NULL) {
+        fprintf(stderr, "Error gráfico: %s\n", SDL_GetError());
+        g_cerrar();
+        return -1;
+    }
 
-    vista = SDL_CreateTexture(render, SDL_PIXELFORMAT_RGBA8888,
-        SDL_TEXTUREACCESS_TARGET, ancho, alto);
-    if (vista == NULL) goto error;
-
-    /* fondo negro */
+    // fondo negro
     SDL_SetRenderTarget(render, vista);
     SDL_SetRenderDrawColor(render, 0, 0, 0, 255);
     SDL_RenderClear(render);
     presentar();
     return 0;
-
-error:
-    fprintf(stderr, "Error gráfico: %s\n", SDL_GetError());
-    g_cerrar();
-    return -1;
 }
 
 void g_mostrar_ventana(void) {
