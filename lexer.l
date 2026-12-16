@@ -3,9 +3,11 @@
 #include <string.h>
 #include <stdio.h>
 #include "parser.tab.h"
+
+extern int lex_errores;
 %}
 
-%option noyywrap
+%option noyywrap yylineno
 
 DIGITO          [0-9]
 LETRA_MAYUS     [A-Z]
@@ -46,5 +48,9 @@ WS              [\t \n]+
 "("|")"|","|"="     { return yytext[0]; }
 
 {WS}            { /* nada */    }
-.               { fprintf(stderr, "Error léxico: "
-                "carácter no reconocido '%s'\n", yytext);   }
+.   { 
+        fprintf(stderr, "Error léxico: "
+                "carácter no reconocido '%s' en la línea %d\n",
+                yytext, yylineno);  
+        lex_errores++;
+    }
